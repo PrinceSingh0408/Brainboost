@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrainBoost — Learn Smarter, Rank Higher</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #08090d;
+  --bg2: #0d1117;
+  --surface: #111620;
+  --surface2: #171e2e;
+  --border: #1c2537;
+  --border2: #243048;
+  --orange: #ff6b2b;
+  --orange2: #ff8c42;
+  --gold: #fbbf24;
+  --gold2: #f59e0b;
+  --blue: #3b82f6;
+  --cyan: #06b6d4;
+  --green: #10b981;
+  --red: #ef4444;
+  --purple: #8b5cf6;
+  --text: #e8eaf0;
+  --text2: #9aa5be;
+  --text3: #4a5568;
+  --grad: linear-gradient(135deg, #ff6b2b, #ff8c42);
+  --grad2: linear-gradient(135deg, #fbbf24, #f97316);
+  --glow: 0 0 40px rgba(255,107,43,0.15);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;min-height:100vh;overflow-x:hidden;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg2);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+
+/* NOISE TEXTURE OVERLAY */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:0.4;
+}
+
+/* AMBIENT GLOWS */
+.glow-orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;}
+.glow-1{width:500px;height:500px;background:radial-gradient(circle,rgba(255,107,43,0.06) 0%,transparent 70%);top:-100px;right:-100px;animation:drift 12s ease-in-out infinite;}
+.glow-2{width:400px;height:400px;background:radial-gradient(circle,rgba(59,130,246,0.05) 0%,transparent 70%);bottom:-50px;left:-50px;animation:drift 15s ease-in-out infinite reverse;}
+.glow-3{width:300px;height:300px;background:radial-gradient(circle,rgba(251,191,36,0.04) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);animation:drift 10s ease-in-out infinite 3s;}
+@keyframes drift{0%,100%{transform:translate(0,0)}33%{transform:translate(20px,-20px)}66%{transform:translate(-15px,15px)}}
+
+/* PAGE SYSTEM */
+.page{display:none;position:relative;z-index:1;}
+.page.active{display:block;}
+
+/* ══════════════════════════════
+   LANDING / AUTH PAGE
+══════════════════════════════ */
+.auth-page{min-height:100vh;display:flex;flex-direction:column;}
+
+.auth-nav{
+  padding:20px 40px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  backdrop-filter:blur(10px);position:sticky;top:0;z-index:50;
+}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-icon{
+  width:36px;height:36px;border-radius:10px;
+  background:var(--grad);display:flex;align-items:center;justify-content:center;
+  font-size:18px;box-shadow:0 0 20px rgba(255,107,43,0.4);
+}
+.brand-name{font-family:'Clash Display',sans-serif;font-size:20px;font-weight:700;letter-spacing:-0.5px;}
+.brand-name span{color:var(--orange);}
+
+.hero{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:60px 20px;text-align:center;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;border-radius:100px;border:1px solid rgba(255,107,43,0.3);
+  background:rgba(255,107,43,0.08);font-size:12px;color:var(--orange);
+  font-weight:600;letter-spacing:0.5px;margin-bottom:28px;
+  animation:fadeDown 0.6s ease;
+}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--orange);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+.hero-title{
+  font-family:'Clash Display',sans-serif;
+  font-size:clamp(42px,8vw,80px);font-weight:700;
+  line-height:1.05;letter-spacing:-2px;margin-bottom:20px;
+  animation:fadeUp 0.7s ease 0.1s both;
+}
+.hero-title .line2{
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.hero-sub{
+  font-size:18px;color:var(--text2);max-width:480px;line-height:1.7;
+  margin-bottom:48px;animation:fadeUp 0.7s ease 0.2s both;
+}
+
+.hero-cards{
+  display:flex;gap:12px;margin-bottom:48px;flex-wrap:wrap;justify-content:center;
+  animation:fadeUp 0.7s ease 0.3s both;
+}
+.hero-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:16px 20px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;
+  transition:all 0.2s;
+}
+.hero-card:hover{border-color:var(--orange);transform:translateY(-2px);}
+.hero-card .hc-icon{font-size:22px;}
+
+.auth-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:24px;
+  padding:36px;width:100%;max-width:420px;
+  box-shadow:0 0 80px rgba(255,107,43,0.08),0 40px 80px rgba(0,0,0,0.4);
+  animation:fadeUp 0.7s ease 0.4s both;
+}
+.auth-tabs{display:flex;background:var(--bg2);border-radius:12px;padding:4px;margin-bottom:28px;}
+.auth-tab{
+  flex:1;padding:10px;border:none;background:transparent;color:var(--text2);
+  border-radius:9px;cursor:pointer;font-family:'Manrope',sans-serif;font-size:14px;font-weight:600;
+  transition:all 0.25s;
+}
+.auth-tab.active{background:var(--grad);color:#fff;box-shadow:0 4px 15px rgba(255,107,43,0.3);}
+
+.form-group{margin-bottom:16px;}
+.form-label{display:block;font-size:12px;color:var(--text2);margin-bottom:7px;font-weight:600;letter-spacing:0.3px;text-transform:uppercase;}
+.form-input{
+  width:100%;padding:13px 16px;background:var(--bg2);border:1px solid var(--border2);
+  border-radius:11px;color:var(--text);font-family:'Manrope',sans-serif;font-size:14px;
+  outline:none;transition:all 0.2s;
+}
+.form-input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,107,43,0.1);}
+.form-select{
+  width:100%;padding:13px 16px;background:var(--bg2);border:1px solid var(--border2);
+  border-radius:11px;color:var(--text);font-family:'Manrope',sans-serif;font-size:14px;
+  outline:none;cursor:pointer;
+}
+.btn-main{
+  width:100%;padding:14px;background:var(--grad);border:none;border-radius:11px;
+  color:#fff;font-family:'Clash Display',sans-serif;font-size:16px;font-weight:600;
+  cursor:pointer;transition:all 0.2s;margin-top:8px;letter-spacing:0.3px;
+  box-shadow:0 8px 25px rgba(255,107,43,0.35);
+}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 12px 35px rgba(255,107,43,0.45);}
+.btn-main:active{transform:translateY(0);}
+.auth-switch{text-align:center;margin-top:18px;font-size:13px;color:var(--text2);}
+.auth-switch a{color:var(--orange);text-decoration:none;font-weight:600;}
+
+/* ══════════════════════════════
+   APP LAYOUT
+══════════════════════════════ */
+.app-wrap{display:flex;min-height:100vh;}
+
+/* SIDEBAR */
+.sidebar{
+  width:260px;background:var(--surface);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;
+  z-index:100;transition:transform 0.3s cubic-bezier(0.4,0,0.2,1);overflow:hidden;
+}
+.sidebar::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:200px;
+  background:linear-gradient(180deg,rgba(255,107,43,0.05) 0%,transparent 100%);
+  pointer-events:none;
+}
+.sb-top{padding:22px 20px;border-bottom:1px solid var(--border);}
+.sb-brand{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.sb-brand-icon{width:34px;height:34px;border-radius:9px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 0 15px rgba(255,107,43,0.35);}
+.sb-brand-name{font-family:'Clash Display',sans-serif;font-size:18px;font-weight:700;}
+.sb-brand-name span{color:var(--orange);}
+
+/* XP BAR in sidebar */
+.xp-widget{
+  background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:12px 14px;
+}
+.xp-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.xp-level{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase;}
+.xp-points{font-size:11px;color:var(--text2);}
+.xp-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden;}
+.xp-fill{height:100%;background:var(--grad2);border-radius:3px;transition:width 0.8s cubic-bezier(0.4,0,0.2,1);}
+.xp-next{font-size:10px;color:var(--text3);margin-top:5px;}
+
+.sb-nav{flex:1;padding:16px 12px;overflow-y:auto;}
+.nav-section-label{
+  font-size:10px;font-weight:700;color:var(--text3);letter-spacing:1.5px;
+  text-transform:uppercase;padding:0 8px;margin:16px 0 6px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:11px;
+  cursor:pointer;transition:all 0.2s;color:var(--text2);font-size:13px;font-weight:600;
+  margin-bottom:2px;position:relative;
+}
+.nav-item:hover{background:var(--surface2);color:var(--text);}
+.nav-item.active{background:rgba(255,107,43,0.12);color:var(--orange);}
+.nav-item.active::before{
+  content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:3px;height:60%;background:var(--orange);border-radius:0 3px 3px 0;
+}
+.nav-icon{font-size:17px;width:22px;text-align:center;}
+.nav-badge{
+  margin-left:auto;background:var(--grad);color:#fff;font-size:10px;
+  padding:2px 8px;border-radius:20px;font-weight:700;letter-spacing:0.3px;
+}
+.nav-xp-tag{margin-left:auto;font-size:10px;color:var(--gold);font-weight:700;}
+
+.sb-user{
+  padding:14px 16px;border-top:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;
+}
+.user-av{
+  width:38px;height:38px;border-radius:50%;background:var(--grad);
+  display:flex;align-items:center;justify-content:center;font-weight:800;
+  font-size:15px;flex-shrink:0;box-shadow:0 0 15px rgba(255,107,43,0.3);
+}
+.user-nm{font-size:13px;font-weight:700;}
+.user-pl{font-size:11px;color:var(--text2);}
+.logout-btn{
+  margin-left:auto;background:none;border:none;color:var(--text3);
+  cursor:pointer;font-size:17px;transition:color 0.2s;
+}
+.logout-btn:hover{color:var(--red);}
+
+/* MOBILE HEADER */
+.mob-header{
+  display:none;position:fixed;top:0;left:0;right:0;z-index:200;
+  background:rgba(13,17,23,0.9);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:14px 16px;align-items:center;gap:12px;
+}
+.hamburger{background:none;border:none;color:var(--text);font-size:22px;cursor:pointer;}
+.mob-logo{font-family:'Clash Display',sans-serif;font-weight:700;font-size:18px;}
+.mob-logo span{color:var(--orange);}
+.mob-xp{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--gold);}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:99;backdrop-filter:blur(2px);}
+
+/* MAIN */
+.main{margin-left:260px;flex:1;padding:32px;min-height:100vh;}
+
+/* SECTIONS */
+.section{display:none;}
+.section.active{display:block;animation:secIn 0.3s ease;}
+@keyframes secIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* PAGE HEADER */
+.page-header{margin-bottom:28px;}
+.page-title{font-family:'Clash Display',sans-serif;font-size:28px;font-weight:700;letter-spacing:-0.5px;}
+.page-sub{color:var(--text2);font-size:14px;margin-top:5px;}
+
+/* CARDS */
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px;
+  transition:all 0.25s;
+}
+.card:hover{border-color:var(--border2);}
+
+/* ── DASHBOARD ── */
+.dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.stat-box{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:20px;position:relative;overflow:hidden;transition:all 0.25s;
+}
+.stat-box:hover{border-color:var(--border2);transform:translateY(-2px);}
+.stat-box::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+}
+.stat-box.s1::after{background:var(--grad);}
+.stat-box.s2::after{background:linear-gradient(90deg,var(--gold),var(--gold2));}
+.stat-box.s3::after{background:linear-gradient(90deg,var(--green),var(--cyan));}
+.stat-box.s4::after{background:linear-gradient(90deg,var(--purple),var(--blue));}
+.stat-emoji{font-size:26px;margin-bottom:10px;}
+.stat-val{font-family:'Clash Display',sans-serif;font-size:30px;font-weight:700;line-height:1;}
+.stat-lbl{font-size:12px;color:var(--text2);margin-top:4px;font-weight:600;}
+
+.dash-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;}
+
+/* LEADERBOARD */
+.lb-list{display:flex;flex-direction:column;gap:8px;}
+.lb-item{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;
+  background:var(--bg2);border:1px solid var(--border);border-radius:12px;
+  transition:all 0.2s;
+}
+.lb-item:hover{border-color:var(--border2);}
+.lb-rank{
+  width:26px;height:26px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;
+}
+.lb-rank.r1{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;}
+.lb-rank.r2{background:linear-gradient(135deg,#94a3b8,#64748b);color:#fff;}
+.lb-rank.r3{background:linear-gradient(135deg,#c2874a,#a0522d);color:#fff;}
+.lb-rank.rn{background:var(--border);color:var(--text2);}
+.lb-av{width:30px;height:30px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;}
+.lb-name{font-size:13px;font-weight:700;flex:1;}
+.lb-xp{font-size:12px;font-weight:700;color:var(--gold);}
+
+/* ACTIVITY LOG */
+.act-list{display:flex;flex-direction:column;gap:8px;}
+.act-item{
+  display:flex;align-items:center;gap:10px;padding:11px 14px;
+  background:var(--bg2);border:1px solid var(--border);border-radius:11px;
+}
+.act-icon{font-size:18px;flex-shrink:0;}
+.act-text{font-size:13px;font-weight:500;flex:1;}
+.act-xp{font-size:11px;font-weight:700;color:var(--green);}
+.act-time{font-size:11px;color:var(--text3);}
+
+/* ── STUDY TIMER / XP ── */
+.timer-wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;}
+.timer-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px;text-align:center;}
+.timer-circle{
+  width:200px;height:200px;border-radius:50%;margin:0 auto 24px;
+  background:conic-gradient(var(--orange) var(--prog,0%), var(--border) 0%);
+  display:flex;align-items:center;justify-content:center;position:relative;
+  box-shadow:0 0 40px rgba(255,107,43,0.15);transition:background 0.1s;
+}
+.timer-inner{
+  width:168px;height:168px;border-radius:50%;background:var(--surface);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.timer-display{font-family:'Clash Display',sans-serif;font-size:44px;font-weight:700;letter-spacing:-1px;line-height:1;}
+.timer-label{font-size:11px;color:var(--text2);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-top:4px;}
+.timer-mode-tabs{display:flex;gap:8px;justify-content:center;margin-bottom:24px;flex-wrap:wrap;}
+.mode-tab{
+  padding:8px 16px;border-radius:20px;border:1px solid var(--border2);
+  background:transparent;color:var(--text2);cursor:pointer;font-size:13px;font-weight:600;
+  font-family:'Manrope',sans-serif;transition:all 0.2s;
+}
+.mode-tab.active{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 4px 15px rgba(255,107,43,0.3);}
+.timer-btns{display:flex;gap:10px;justify-content:center;margin-bottom:20px;}
+.tbtn{
+  padding:12px 28px;border-radius:12px;border:none;font-family:'Clash Display',sans-serif;
+  font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;
+}
+.tbtn-start{background:var(--grad);color:#fff;box-shadow:0 6px 20px rgba(255,107,43,0.35);}
+.tbtn-start:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(255,107,43,0.45);}
+.tbtn-reset{background:var(--surface2);border:1px solid var(--border2);color:var(--text2);}
+.tbtn-reset:hover{color:var(--text);}
+.xp-preview{
+  background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.2);
+  border-radius:12px;padding:14px;
+}
+.xp-preview-label{font-size:11px;color:var(--gold);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;}
+.xp-preview-val{font-family:'Clash Display',sans-serif;font-size:26px;font-weight:700;color:var(--gold);}
+.xp-preview-sub{font-size:11px;color:var(--text2);margin-top:2px;}
+
+.xp-breakdown{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px;}
+.section-mini-title{font-family:'Clash Display',sans-serif;font-size:16px;font-weight:700;margin-bottom:16px;}
+.xp-source-list{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
+.xp-source{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;
+  background:var(--bg2);border:1px solid var(--border);border-radius:11px;
+}
+.xp-source-icon{font-size:20px;}
+.xp-source-info{flex:1;}
+.xp-source-name{font-size:13px;font-weight:600;}
+.xp-source-desc{font-size:11px;color:var(--text2);}
+.xp-source-pts{font-size:13px;font-weight:800;color:var(--gold);}
+
+.badges-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.badge-item{
+  background:var(--bg2);border:1px solid var(--border);border-radius:12px;
+  padding:14px;text-align:center;transition:all 0.2s;
+}
+.badge-item.earned{border-color:rgba(251,191,36,0.3);background:rgba(251,191,36,0.05);}
+.badge-item:hover{transform:translateY(-2px);}
+.badge-emoji{font-size:26px;margin-bottom:6px;}
+.badge-name{font-size:11px;font-weight:700;color:var(--text2);}
+.badge-item.earned .badge-name{color:var(--gold);}
+.badge-locked{font-size:16px;filter:grayscale(1);opacity:0.3;}
+
+/* ── NOTES ── */
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.filt-btn{
+  padding:8px 16px;border-radius:20px;border:1px solid var(--border);
+  background:transparent;color:var(--text2);cursor:pointer;font-size:12px;font-weight:600;
+  font-family:'Manrope',sans-serif;transition:all 0.2s;letter-spacing:0.3px;
+}
+.filt-btn.active{background:var(--orange);border-color:var(--orange);color:#fff;}
+.notes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;}
+.note-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  padding:22px;cursor:pointer;transition:all 0.25s;position:relative;overflow:hidden;
+}
+.note-card::before{
+  content:'';position:absolute;inset:0;opacity:0;transition:opacity 0.3s;
+  background:linear-gradient(135deg,rgba(255,107,43,0.04),transparent);
+}
+.note-card:hover{border-color:rgba(255,107,43,0.3);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,0.3);}
+.note-card:hover::before{opacity:1;}
+.note-subject-tag{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:20px;
+  font-size:11px;font-weight:700;margin-bottom:14px;letter-spacing:0.3px;
+}
+.tag-sci{background:rgba(16,185,129,0.12);color:#10b981;border:1px solid rgba(16,185,129,0.2);}
+.tag-mat{background:rgba(59,130,246,0.12);color:#3b82f6;border:1px solid rgba(59,130,246,0.2);}
+.tag-eng{background:rgba(251,191,36,0.12);color:#fbbf24;border:1px solid rgba(251,191,36,0.2);}
+.tag-his{background:rgba(239,68,68,0.12);color:#ef4444;border:1px solid rgba(239,68,68,0.2);}
+.tag-phy{background:rgba(139,92,246,0.12);color:#8b5cf6;border:1px solid rgba(139,92,246,0.2);}
+.tag-che{background:rgba(6,182,212,0.12);color:#06b6d4;border:1px solid rgba(6,182,212,0.2);}
+.note-title{font-family:'Clash Display',sans-serif;font-size:17px;font-weight:600;margin-bottom:8px;line-height:1.3;}
+.note-preview{font-size:13px;color:var(--text2);line-height:1.65;}
+.note-foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);}
+.note-class{font-size:11px;color:var(--text3);font-weight:600;}
+.note-xp{font-size:11px;color:var(--gold);font-weight:700;}
+.lock-chip{background:rgba(251,191,36,0.1);color:var(--gold);padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700;border:1px solid rgba(251,191,36,0.2);}
+
+/* NOTE MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:500;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px);}
+.modal-overlay.open{display:flex;}
+.modal-box{
+  background:var(--surface);border:1px solid var(--border2);border-radius:22px;
+  padding:32px;width:100%;max-width:640px;max-height:88vh;overflow-y:auto;
+  animation:modalIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes modalIn{from{opacity:0;transform:scale(0.92)}to{opacity:1;transform:scale(1)}}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px;gap:16px;}
+.modal-title{font-family:'Clash Display',sans-serif;font-size:22px;font-weight:700;}
+.modal-close{
+  background:var(--surface2);border:1px solid var(--border);color:var(--text2);
+  width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:16px;
+  flex-shrink:0;transition:all 0.2s;display:flex;align-items:center;justify-content:center;
+}
+.modal-close:hover{background:var(--red);color:#fff;border-color:var(--red);}
+.note-body h3{font-family:'Clash Display',sans-serif;font-size:15px;color:var(--orange);margin:18px 0 8px;}
+.note-body p{font-size:14px;line-height:1.8;color:var(--text2);margin-bottom:10px;}
+.note-body ul{margin-left:20px;margin-bottom:12px;}
+.note-body li{font-size:14px;line-height:1.7;color:var(--text2);margin-bottom:4px;}
+.note-body strong{color:var(--text);font-weight:700;}
+.premium-block{
+  text-align:center;padding:36px 24px;
+  background:rgba(251,191,36,0.04);border:1px dashed rgba(251,191,36,0.25);
+  border-radius:14px;margin-top:20px;
+}
+.premium-block h3{font-family:'Clash Display',sans-serif;color:var(--gold);font-size:20px;margin-bottom:8px;}
+.premium-block p{color:var(--text2);font-size:14px;margin-bottom:20px;}
+.upgrade-btn{
+  background:var(--grad2);border:none;color:#000;padding:12px 28px;
+  border-radius:10px;font-family:'Clash Display',sans-serif;font-weight:700;
+  font-size:15px;cursor:pointer;transition:all 0.2s;
+}
+.upgrade-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(251,191,36,0.35);}
+.blur-preview{filter:blur(5px);pointer-events:none;user-select:none;}
+
+/* ── MCQ / PRACTICE ── */
+.quiz-wrap{max-width:680px;}
+.quiz-box{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:30px;}
+.quiz-info{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
+.q-chip{
+  padding:5px 12px;border-radius:20px;font-size:11px;font-weight:700;
+  background:rgba(59,130,246,0.12);color:var(--blue);border:1px solid rgba(59,130,246,0.2);
+}
+.prog-bar{height:5px;background:var(--border);border-radius:3px;overflow:hidden;margin-bottom:22px;}
+.prog-fill{height:100%;background:var(--grad);border-radius:3px;transition:width 0.5s cubic-bezier(0.4,0,0.2,1);}
+.q-text{font-family:'Clash Display',sans-serif;font-size:19px;font-weight:600;line-height:1.5;margin-bottom:24px;}
+.opts{display:flex;flex-direction:column;gap:10px;margin-bottom:22px;}
+.opt-btn{
+  padding:14px 18px;border:1px solid var(--border2);border-radius:13px;
+  background:var(--surface2);color:var(--text);cursor:pointer;text-align:left;
+  font-family:'Manrope',sans-serif;font-size:14px;font-weight:500;transition:all 0.2s;
+  display:flex;align-items:center;gap:12px;
+}
+.opt-btn:hover{border-color:var(--orange);background:rgba(255,107,43,0.05);}
+.opt-btn.correct{border-color:var(--green);background:rgba(16,185,129,0.08);color:var(--green);}
+.opt-btn.wrong{border-color:var(--red);background:rgba(239,68,68,0.08);color:var(--red);}
+.opt-lbl{
+  width:28px;height:28px;border-radius:8px;background:var(--border);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0;
+}
+.explain-box{
+  background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.2);
+  border-radius:12px;padding:16px;margin-bottom:20px;font-size:13px;line-height:1.75;
+  color:var(--text2);display:none;
+}
+.explain-box.show{display:block;animation:fadeUp 0.3s ease;}
+.xp-toast{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 14px;
+  background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.25);
+  border-radius:20px;font-size:12px;font-weight:700;color:var(--gold);
+  margin-bottom:12px;display:none;
+}
+.xp-toast.show{display:inline-flex;animation:fadeUp 0.3s ease;}
+.quiz-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.qbtn{
+  padding:11px 22px;border-radius:11px;font-family:'Clash Display',sans-serif;
+  font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;border:none;
+}
+.qbtn-next{background:var(--grad);color:#fff;box-shadow:0 5px 18px rgba(255,107,43,0.3);}
+.qbtn-next:hover{transform:translateY(-2px);}
+.qbtn-out{background:var(--surface2);border:1px solid var(--border2);color:var(--text2);}
+
+.score-card{
+  text-align:center;background:var(--surface);border:1px solid var(--border);
+  border-radius:22px;padding:48px 32px;max-width:420px;margin:0 auto;
+}
+.score-ring{
+  width:120px;height:120px;border-radius:50%;margin:0 auto 20px;
+  background:var(--grad);display:flex;align-items:center;justify-content:center;
+  font-family:'Clash Display',sans-serif;font-size:36px;font-weight:700;
+  box-shadow:0 0 40px rgba(255,107,43,0.35);
+}
+.score-title{font-family:'Clash Display',sans-serif;font-size:26px;font-weight:700;margin-bottom:8px;}
+.score-sub{font-size:14px;color:var(--text2);margin-bottom:8px;}
+.score-xp-earned{
+  display:inline-flex;align-items:center;gap:8px;padding:10px 20px;
+  background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.25);
+  border-radius:20px;font-size:14px;font-weight:700;color:var(--gold);margin:16px 0 24px;
+}
+
+/* ── AI CHAT ── */
+.chat-outer{display:flex;flex-direction:column;height:calc(100vh - 110px);background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;max-width:820px;}
+.chat-head{padding:18px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+.chat-av{width:40px;height:40px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 0 15px rgba(255,107,43,0.3);}
+.chat-av-info .ca-name{font-size:14px;font-weight:700;}
+.chat-av-info .ca-stat{font-size:12px;color:var(--green);}
+.chat-msgs{flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:14px;}
+.msg{max-width:80%;}
+.msg.user{align-self:flex-end;}
+.msg.ai{align-self:flex-start;}
+.msg-bub{padding:13px 17px;border-radius:18px;font-size:14px;line-height:1.75;}
+.msg.user .msg-bub{background:var(--grad);color:#fff;border-bottom-right-radius:4px;}
+.msg.ai .msg-bub{background:var(--surface2);border:1px solid var(--border2);border-bottom-left-radius:4px;color:var(--text);}
+.msg-t{font-size:11px;color:var(--text3);margin-top:4px;}
+.msg.user .msg-t{text-align:right;}
+.typing-bub{display:flex;gap:4px;align-items:center;padding:14px 18px;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--text3);animation:bounce 1.2s infinite;}
+.dot:nth-child(2){animation-delay:0.2s;}
+.dot:nth-child(3){animation-delay:0.4s;}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-8px)}}
+.chat-suggestions{padding:0 20px 12px;display:flex;gap:8px;flex-wrap:wrap;}
+.sug-chip{
+  padding:6px 13px;border:1px solid var(--border2);border-radius:20px;
+  font-size:12px;color:var(--text2);cursor:pointer;transition:all 0.2s;
+  background:var(--surface2);font-weight:500;
+}
+.sug-chip:hover{border-color:var(--orange);color:var(--orange);}
+.chat-input-row{padding:14px 18px;border-top:1px solid var(--border);display:flex;gap:10px;align-items:flex-end;}
+.chat-ta{
+  flex:1;padding:12px 16px;background:var(--surface2);border:1px solid var(--border2);
+  border-radius:13px;color:var(--text);font-family:'Manrope',sans-serif;font-size:14px;
+  outline:none;resize:none;max-height:120px;transition:all 0.2s;
+}
+.chat-ta:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,107,43,0.08);}
+.send-btn{
+  width:46px;height:46px;border-radius:12px;border:none;
+  background:var(--grad);color:#fff;font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:all 0.2s;box-shadow:0 4px 15px rgba(255,107,43,0.3);
+}
+.send-btn:hover{transform:scale(1.05);}
+
+/* API NOTICE */
+.api-notice{
+  background:rgba(255,107,43,0.06);border:1px solid rgba(255,107,43,0.2);
+  border-radius:13px;padding:14px 18px;margin-bottom:16px;font-size:13px;
+  display:flex;gap:10px;
+}
+.api-notice a{color:var(--orange);}
+.api-key-row{display:flex;gap:8px;margin-top:8px;}
+.api-key-inp{
+  flex:1;padding:9px 13px;background:var(--bg);border:1px solid var(--border2);
+  border-radius:9px;color:var(--text);font-size:13px;outline:none;font-family:monospace;
+}
+.api-key-inp:focus{border-color:var(--orange);}
+.api-save-btn{
+  padding:9px 16px;background:var(--orange);border:none;border-radius:9px;
+  color:#fff;cursor:pointer;font-size:13px;font-weight:700;transition:opacity 0.2s;
+}
+.api-save-btn:hover{opacity:0.85;}
+
+/* ── UPGRADE PAGE ── */
+.upgrade-hero{text-align:center;padding:40px 0 32px;}
+.upgrade-hero h1{font-family:'Clash Display',sans-serif;font-size:42px;font-weight:700;margin-bottom:12px;}
+.upgrade-hero p{font-size:16px;color:var(--text2);max-width:500px;margin:0 auto;}
+.plans-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:700px;margin:0 auto;}
+.plan-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:30px;
+  transition:all 0.25s;position:relative;overflow:hidden;
+}
+.plan-card.featured{border-color:rgba(255,107,43,0.5);box-shadow:0 0 40px rgba(255,107,43,0.1);}
+.plan-card.featured::before{
+  content:'MOST POPULAR';position:absolute;top:16px;right:-28px;
+  background:var(--grad);color:#fff;font-size:10px;font-weight:800;
+  padding:4px 36px;transform:rotate(45deg);letter-spacing:1px;
+}
+.plan-name{font-family:'Clash Display',sans-serif;font-size:20px;font-weight:700;margin-bottom:8px;}
+.plan-price{font-family:'Clash Display',sans-serif;font-size:38px;font-weight:700;margin-bottom:4px;}
+.plan-price span{font-size:16px;color:var(--text2);font-weight:400;}
+.plan-cycle{font-size:12px;color:var(--text2);margin-bottom:20px;}
+.plan-features{list-style:none;margin-bottom:24px;display:flex;flex-direction:column;gap:10px;}
+.plan-features li{font-size:13px;display:flex;gap:8px;align-items:center;}
+.plan-features li::before{content:'✓';color:var(--green);font-weight:800;}
+.plan-btn{
+  width:100%;padding:12px;border-radius:11px;border:none;
+  font-family:'Clash Display',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:all 0.2s;
+}
+.plan-btn.free-btn{background:var(--surface2);border:1px solid var(--border2);color:var(--text);}
+.plan-btn.pro-btn{background:var(--grad);color:#fff;box-shadow:0 6px 20px rgba(255,107,43,0.35);}
+.plan-btn.pro-btn:hover{transform:translateY(-2px);}
+
+/* XP NOTIFICATION */
+.xp-notif{
+  position:fixed;bottom:80px;right:24px;z-index:999;
+  background:rgba(251,191,36,0.95);color:#000;padding:12px 20px;border-radius:12px;
+  font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;
+  transform:translateY(100px);opacity:0;transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow:0 8px 25px rgba(0,0,0,0.3);
+}
+.xp-notif.show{transform:translateY(0);opacity:1;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .dash-stats{grid-template-columns:repeat(2,1fr);}
+  .dash-grid{grid-template-columns:1fr;}
+  .timer-wrap{grid-template-columns:1fr;}
+  .plans-grid{grid-template-columns:1fr;}
+}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.open{transform:translateX(0);}
+  .sidebar-overlay.open{display:block;}
+  .mob-header{display:flex;}
+  .main{margin-left:0;padding:76px 16px 24px;}
+  .chat-outer{height:calc(100vh - 130px);}
+  .notes-grid{grid-template-columns:1fr;}
+  .auth-nav{padding:16px 20px;}
+  .hero-title{letter-spacing:-1px;}
+  .hero-cards{gap:8px;}
+  .hero-card{padding:12px 14px;}
+}
+</style>
+</head>
+<body>
+
+<div class="glow-orb glow-1"></div>
+<div class="glow-orb glow-2"></div>
+<div class="glow-orb glow-3"></div>
+<div class="xp-notif" id="xpNotif">⚡ +<span id="xpNotifVal">10</span> XP earned!</div>
+
+<!-- ══════════ LANDING / AUTH ══════════ -->
+<div class="page active" id="authPage">
+  <div class="auth-page">
+    <nav class="auth-nav">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <div class="brand-name">Brain<span>Boost</span></div>
+      </div>
+      <div style="font-size:13px;color:var(--text2);">India's #1 AI Study Platform</div>
+    </nav>
+
+    <div class="hero">
+      <div class="hero-badge">🚀 Trusted by 50,000+ students across India</div>
+      <h1 class="hero-title">
+        Study Smarter.<br>
+        <span class="line2">Rank Higher.</span>
+      </h1>
+      <p class="hero-sub">AI-powered notes, MCQ practice, doubt solving & a gamified XP system that keeps you motivated every single day.</p>
+
+      <div class="hero-cards">
+        <div class="hero-card"><span class="hc-icon">📚</span>Smart Notes</div>
+        <div class="hero-card"><span class="hc-icon">🤖</span>AI Doubt Solver</div>
+        <div class="hero-card"><span class="hc-icon">⚡</span>XP & Levels</div>
+        <div class="hero-card"><span class="hc-icon">🏆</span>Leaderboard</div>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" onclick="switchTab('login')">Login</button>
+          <button class="auth-tab" onclick="switchTab('signup')">Sign Up Free</button>
+        </div>
+
+        <div id="loginForm">
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-input" type="email" id="loginEmail" placeholder="you@email.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input class="form-input" type="password" id="loginPass" placeholder="••••••••">
+          </div>
+          <button class="btn-main" onclick="doLogin()">Login to BrainBoost →</button>
+          <div class="auth-switch">New here? <a href="#" onclick="switchTab('signup')">Create free account</a></div>
+        </div>
+
+        <div id="signupForm" style="display:none">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input class="form-input" type="text" id="signupName" placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-input" type="email" id="signupEmail" placeholder="you@email.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Class / Level</label>
+            <select class="form-select" id="signupClass">
+              <option value="">Select your level</option>
+              <option>Class 6</option><option>Class 7</option><option>Class 8</option>
+              <option>Class 9</option><option>Class 10</option><option>Class 11</option>
+              <option>Class 12</option><option>College / University</option>
+              <option>JEE / NEET Prep</option><option>UPSC Prep</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input class="form-input" type="password" id="signupPass" placeholder="Min. 6 characters">
+          </div>
+          <button class="btn-main" onclick="doSignup()">Create Free Account →</button>
+          <div class="auth-switch">Already have an account? <a href="#" onclick="switchTab('login')">Login</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ APP ══════════ -->
+<div class="page" id="appPage">
+  <!-- Mobile Header -->
+  <div class="mob-header">
+    <button class="hamburger" onclick="toggleSidebar()">☰</button>
+    <div class="mob-logo">Brain<span>Boost</span></div>
+    <div class="mob-xp">⚡ <span id="mobXP">0</span> XP</div>
+  </div>
+  <div class="sidebar-overlay" id="sbOverlay" onclick="toggleSidebar()"></div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sb-top">
+      <div class="sb-brand">
+        <div class="sb-brand-icon">⚡</div>
+        <div class="sb-brand-name">Brain<span>Boost</span></div>
+      </div>
+      <div class="xp-widget">
+        <div class="xp-top">
+          <div class="xp-level" id="sbLevel">LEVEL 1</div>
+          <div class="xp-points"><span id="sbXP">0</span> / <span id="sbXPNext">200</span> XP</div>
+        </div>
+        <div class="xp-bar"><div class="xp-fill" id="sbXPFill" style="width:0%"></div></div>
+        <div class="xp-next" id="sbXPMsg">200 XP to Level 2</div>
+      </div>
+    </div>
+    <div class="sb-nav">
+      <div class="nav-section-label">MAIN</div>
+      <div class="nav-item active" onclick="showSec('dashboard',this)"><span class="nav-icon">🏠</span>Dashboard</div>
+      <div class="nav-item" onclick="showSec('notes',this)"><span class="nav-icon">📖</span>Study Notes</div>
+      <div class="nav-item" onclick="showSec('practice',this)"><span class="nav-icon">✏️</span>Practice MCQs<span class="nav-xp-tag">+10 XP</span></div>
+      <div class="nav-section-label">AI TOOLS</div>
+      <div class="nav-item" onclick="showSec('doubt',this)"><span class="nav-icon">🤖</span>AI Doubt Solver<span class="nav-xp-tag">+5 XP</span></div>
+      <div class="nav-item" onclick="showSec('chatbot',this)"><span class="nav-icon">💬</span>Study Chatbot<span class="nav-xp-tag">+5 XP</span></div>
+      <div class="nav-section-label">PROGRESS</div>
+      <div class="nav-item" onclick="showSec('timer',this)"><span class="nav-icon">⏱️</span>Study Timer<span class="nav-xp-tag">+2/min</span></div>
+      <div class="nav-item" onclick="showSec('upgrade',this)"><span class="nav-icon">⭐</span>Go Premium<span class="nav-badge">PRO</span></div>
+    </div>
+    <div class="sb-user">
+      <div class="user-av" id="userAv">S</div>
+      <div>
+        <div class="user-nm" id="userNm">Student</div>
+        <div class="user-pl" id="userPl">Free Plan</div>
+      </div>
+      <button class="logout-btn" onclick="doLogout()" title="Logout">⏻</button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <!-- ── DASHBOARD ── -->
+    <div class="section active" id="dashboard">
+      <div class="page-header">
+        <div class="page-title">Welcome back, <span id="dashName">Champion</span>! 🔥</div>
+        <div class="page-sub">Keep the streak alive. Every session earns you XP.</div>
+      </div>
+      <div class="dash-stats">
+        <div class="stat-box s1"><div class="stat-emoji">⚡</div><div class="stat-val" id="dXP">0</div><div class="stat-lbl">Total XP</div></div>
+        <div class="stat-box s2"><div class="stat-emoji">🏆</div><div class="stat-val" id="dLevel">1</div><div class="stat-lbl">Current Level</div></div>
+        <div class="stat-box s3"><div class="stat-emoji">✅</div><div class="stat-val" id="dAnswered">0</div><div class="stat-lbl">MCQs Done</div></div>
+        <div class="stat-box s4"><div class="stat-emoji">⏱️</div><div class="stat-val" id="dStudyTime">0m</div><div class="stat-lbl">Study Time Today</div></div>
+      </div>
+      <div class="dash-grid">
+        <div>
+          <div style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:17px;margin-bottom:16px;">🏆 Leaderboard</div>
+          <div class="lb-list" id="leaderboard"></div>
+        </div>
+        <div>
+          <div style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:17px;margin-bottom:16px;">📋 Recent Activity</div>
+          <div class="act-list" id="actList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── NOTES ── -->
+    <div class="section" id="notes">
+      <div class="page-header">
+        <div class="page-title">📖 Study Notes</div>
+        <div class="page-sub">Topic-wise notes · Read a note to earn +5 XP</div>
+      </div>
+      <div class="filter-row">
+        <button class="filt-btn active" onclick="filterNotes('all',this)">All</button>
+        <button class="filt-btn" onclick="filterNotes('sci',this)">Science</button>
+        <button class="filt-btn" onclick="filterNotes('mat',this)">Maths</button>
+        <button class="filt-btn" onclick="filterNotes('phy',this)">Physics</button>
+        <button class="filt-btn" onclick="filterNotes('che',this)">Chemistry</button>
+        <button class="filt-btn" onclick="filterNotes('eng',this)">English</button>
+        <button class="filt-btn" onclick="filterNotes('his',this)">History</button>
+      </div>
+      <div class="notes-grid" id="notesGrid"></div>
+    </div>
+
+    <!-- ── PRACTICE ── -->
+    <div class="section" id="practice">
+      <div class="page-header">
+        <div class="page-title">✏️ Practice MCQs</div>
+        <div class="page-sub">Answer correctly to earn +10 XP per question</div>
+      </div>
+      <div class="filter-row" style="margin-bottom:20px;">
+        <button class="filt-btn active" onclick="loadQuiz('sci',this)">Science</button>
+        <button class="filt-btn" onclick="loadQuiz('mat',this)">Maths</button>
+        <button class="filt-btn" onclick="loadQuiz('his',this)">History</button>
+        <button class="filt-btn" onclick="loadQuiz('eng',this)">English</button>
+        <button class="filt-btn" onclick="loadQuiz('phy',this)">Physics</button>
+      </div>
+      <div class="quiz-wrap"><div id="quizContainer"></div></div>
+    </div>
+
+    <!-- ── DOUBT SOLVER ── -->
+    <div class="section" id="doubt">
+      <div class="page-header">
+        <div class="page-title">🤖 AI Doubt Solver</div>
+        <div class="page-sub">Ask any question in any language · +5 XP per session</div>
+      </div>
+      <div id="doubtApiNotice" class="api-notice">
+        ⚡ <div><strong>Enable live AI:</strong> Get your free API key from <a href="https://console.groq.com" target="_blank">Groq (free)</a> and paste below.
+          <div class="api-key-row">
+            <input class="api-key-inp" id="groqKey" type="password" placeholder="gsk_xxxxxxxxxxxxxxxx">
+            <button class="api-save-btn" onclick="saveKey()">Save Key</button>
+          </div>
+        </div>
+      </div>
+      <div class="chat-outer">
+        <div class="chat-head">
+          <div class="chat-av">🤖</div>
+          <div class="chat-av-info">
+            <div class="ca-name">BrainBoost AI — Doubt Solver</div>
+            <div class="ca-stat">● Online · Auto language detection</div>
+          </div>
+        </div>
+        <div class="chat-msgs" id="doubtMsgs">
+          <div class="msg ai"><div class="msg-bub">Namaste! 👋 I'm your AI Doubt Solver. Ask me anything — Maths, Science, History, English, or any competitive exam topic. I auto-detect your language and reply accordingly! 🇮🇳</div><div class="msg-t">Just now</div></div>
+        </div>
+        <div class="chat-suggestions">
+          <div class="sug-chip" onclick="sendSug('doubt','What is photosynthesis?')">Photosynthesis?</div>
+          <div class="sug-chip" onclick="sendSug('doubt','Newton ke teen niyam kya hain?')">Newton's Laws (Hindi)</div>
+          <div class="sug-chip" onclick="sendSug('doubt','Explain quadratic formula with example')">Quadratic Formula</div>
+          <div class="sug-chip" onclick="sendSug('doubt','What caused World War 1?')">WW1 Causes</div>
+        </div>
+        <div class="chat-input-row">
+          <textarea class="chat-ta" id="doubtIn" placeholder="Type your doubt here... (any language)" rows="1" onkeydown="handleKey(event,'doubt')"></textarea>
+          <button class="send-btn" onclick="sendMsg('doubt')">➤</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CHATBOT ── -->
+    <div class="section" id="chatbot">
+      <div class="page-header">
+        <div class="page-title">💬 Study Chatbot</div>
+        <div class="page-sub">Your personal AI study buddy · +5 XP per session</div>
+      </div>
+      <div class="chat-outer">
+        <div class="chat-head">
+          <div class="chat-av">💬</div>
+          <div class="chat-av-info">
+            <div class="ca-name">Boost — Your Study Buddy</div>
+            <div class="ca-stat">● Online · Always ready to help</div>
+          </div>
+        </div>
+        <div class="chat-msgs" id="chatMsgs">
+          <div class="msg ai"><div class="msg-bub">Hey! I'm Boost, your personal study buddy 🎓 I can help you create study plans, explain any concept, give exam strategies, or keep you motivated. What's on your mind today?</div><div class="msg-t">Just now</div></div>
+        </div>
+        <div class="chat-suggestions">
+          <div class="sug-chip" onclick="sendSug('chatbot','Make me a 7-day study plan for Class 10 boards')">7-day study plan</div>
+          <div class="sug-chip" onclick="sendSug('chatbot','Give me top exam tips for board exams')">Board exam tips</div>
+          <div class="sug-chip" onclick="sendSug('chatbot','How to improve concentration while studying?')">Concentration tips</div>
+          <div class="sug-chip" onclick="sendSug('chatbot','Motivate me to study today!')">Motivate me!</div>
+        </div>
+        <div class="chat-input-row">
+          <textarea class="chat-ta" id="chatIn" placeholder="Chat with your study buddy..." rows="1" onkeydown="handleKey(event,'chatbot')"></textarea>
+          <button class="send-btn" onclick="sendMsg('chatbot')">➤</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── STUDY TIMER / XP ── -->
+    <div class="section" id="timer">
+      <div class="page-header">
+        <div class="page-title">⏱️ Study Timer & XP</div>
+        <div class="page-sub">Focus and earn +2 XP every minute you study</div>
+      </div>
+      <div class="timer-wrap">
+        <div class="timer-card">
+          <div class="timer-mode-tabs">
+            <button class="mode-tab active" onclick="setMode(25,5,'Pomodoro',this)">🍅 Pomodoro (25m)</button>
+            <button class="mode-tab" onclick="setMode(45,10,'Deep Focus',this)">🧠 Deep Focus (45m)</button>
+            <button class="mode-tab" onclick="setMode(15,5,'Quick Sprint',this)">⚡ Sprint (15m)</button>
+          </div>
+          <div class="timer-circle" id="timerCircle">
+            <div class="timer-inner">
+              <div class="timer-display" id="timerDisplay">25:00</div>
+              <div class="timer-label" id="timerLabel">READY</div>
+            </div>
+          </div>
+          <div class="timer-btns">
+            <button class="tbtn tbtn-start" id="startBtn" onclick="toggleTimer()">▶ Start Session</button>
+            <button class="tbtn tbtn-reset" onclick="resetTimer()">↺ Reset</button>
+          </div>
+          <div class="xp-preview">
+            <div class="xp-preview-label">🏆 XP You'll Earn</div>
+            <div class="xp-preview-val">+<span id="xpEarnPreview">50</span> XP</div>
+            <div class="xp-preview-sub">Complete the full session to earn bonus XP</div>
+          </div>
+        </div>
+
+        <div class="xp-breakdown">
+          <div class="section-mini-title">⚡ How to Earn XP</div>
+          <div class="xp-source-list">
+            <div class="xp-source"><div class="xp-source-icon">⏱️</div><div class="xp-source-info"><div class="xp-source-name">Study Timer</div><div class="xp-source-desc">Per minute studied</div></div><div class="xp-source-pts">+2 XP/min</div></div>
+            <div class="xp-source"><div class="xp-source-icon">✅</div><div class="xp-source-info"><div class="xp-source-name">Correct MCQ Answer</div><div class="xp-source-desc">Right answer</div></div><div class="xp-source-pts">+10 XP</div></div>
+            <div class="xp-source"><div class="xp-source-icon">📖</div><div class="xp-source-info"><div class="xp-source-name">Read a Note</div><div class="xp-source-desc">Per note opened</div></div><div class="xp-source-pts">+5 XP</div></div>
+            <div class="xp-source"><div class="xp-source-icon">🤖</div><div class="xp-source-info"><div class="xp-source-name">Ask AI a doubt</div><div class="xp-source-desc">Per AI session</div></div><div class="xp-source-pts">+5 XP</div></div>
+            <div class="xp-source"><div class="xp-source-icon">🍅</div><div class="xp-source-info"><div class="xp-source-name">Complete Full Session</div><div class="xp-source-desc">Session completion bonus</div></div><div class="xp-source-pts">+25 XP</div></div>
+          </div>
+          <div class="section-mini-title">🎖️ Your Badges</div>
+          <div class="badges-grid" id="badgesGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── UPGRADE ── -->
+    <div class="section" id="upgrade">
+      <div class="upgrade-hero">
+        <h1>Unlock Your Full<br><span style="background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Potential ⚡</span></h1>
+        <p>Join 10,000+ premium students scoring higher with BrainBoost PRO</p>
+      </div>
+      <div class="plans-grid">
+        <div class="plan-card">
+          <div class="plan-name">Free</div>
+          <div class="plan-price">₹0 <span>/ forever</span></div>
+          <div class="plan-cycle">No credit card required</div>
+          <ul class="plan-features">
+            <li>6 free study notes</li>
+            <li>20 MCQs per day</li>
+            <li>Basic AI doubt solver</li>
+            <li>XP & leveling system</li>
+            <li>Study timer</li>
+          </ul>
+          <button class="plan-btn free-btn">Current Plan</button>
+        </div>
+        <div class="plan-card featured">
+          <div class="plan-name" style="color:var(--orange)">PRO ⚡</div>
+          <div class="plan-price" style="background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">₹99 <span style="-webkit-text-fill-color:var(--text2)">/ month</span></div>
+          <div class="plan-cycle">7-day free trial · Cancel anytime</div>
+          <ul class="plan-features">
+            <li>200+ premium notes (all subjects)</li>
+            <li>Unlimited MCQ practice</li>
+            <li>Unlimited AI doubt solving</li>
+            <li>2× XP multiplier</li>
+            <li>Full mock tests (JEE/NEET)</li>
+            <li>Download notes as PDF</li>
+            <li>Priority AI responses</li>
+            <li>Exclusive PRO badges</li>
+          </ul>
+          <button class="plan-btn pro-btn" onclick="showXPNotif(50,'PRO unlocked!')">Start Free Trial →</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end main -->
+</div><!-- end appPage -->
+
+<!-- NOTE MODAL -->
+<div class="modal-overlay" id="noteModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title" id="mTitle">Note</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="mBody" class="note-body"></div>
+  </div>
+</div>
+
+<script>
+// ════════════ STATE ════════════
+let user = null;
+let xp = 0, level = 1;
+let groqKey = localStorage.getItem('bb_groq') || '';
+let totalAnswered = 0, correctAns = 0;
+let studyMinutes = 0;
+let chatHist = {doubt:[],chatbot:[]};
+let actLog = [];
+let timerInterval = null, timerRunning = false;
+let timerSecs = 25*60, timerTotal = 25*60, timerMode = 'Pomodoro';
+
+// XP thresholds per level
+const levelThresholds = [0,200,500,900,1400,2000,2700,3500,4400,5400,6500];
+const levelNames = ['','Beginner','Explorer','Scholar','Achiever','Expert','Master','Legend','Champion','Elite','Grandmaster'];
+
+// ════════════ NOTES DATA ════════════
+const notes = [
+  {id:1,sub:'sci',tag:'tag-sci',label:'🔬 Science',title:'Photosynthesis',cls:'Class 9',xpVal:5,premium:false,
+   preview:'How plants convert sunlight, water & CO₂ into food and oxygen.',
+   body:`<h3>What is Photosynthesis?</h3><p>Photosynthesis is the process by which green plants use sunlight to synthesize food from carbon dioxide and water. It occurs in the <strong>chloroplasts</strong>, using the green pigment <strong>chlorophyll</strong>.</p><h3>Chemical Equation</h3><p><strong>6CO₂ + 6H₂O + Light Energy → C₆H₁₂O₆ + 6O₂</strong></p><h3>Two Stages</h3><ul><li><strong>Light Reactions</strong> — occur in thylakoid membranes, produce ATP & NADPH</li><li><strong>Dark Reactions (Calvin Cycle)</strong> — occur in stroma, fix CO₂ into glucose</li></ul><h3>Factors Affecting Photosynthesis</h3><ul><li>Light intensity</li><li>CO₂ concentration</li><li>Temperature (optimum: 25–35°C)</li><li>Water availability</li></ul>`},
+  {id:2,sub:'mat',tag:'tag-mat',label:'📐 Maths',title:'Quadratic Equations',cls:'Class 10',xpVal:5,premium:false,
+   preview:'Equations of form ax² + bx + c = 0 with multiple solving methods.',
+   body:`<h3>Standard Form</h3><p>A quadratic equation has the form: <strong>ax² + bx + c = 0</strong>, where a ≠ 0.</p><h3>Methods to Solve</h3><ul><li><strong>Factoring</strong> — Split the middle term</li><li><strong>Quadratic Formula</strong> — x = (-b ± √(b²-4ac)) / 2a</li><li><strong>Completing the Square</strong></li><li><strong>Graphical Method</strong></li></ul><h3>The Discriminant (D)</h3><ul><li>D = b² - 4ac</li><li>D > 0 → Two distinct real roots</li><li>D = 0 → Two equal roots</li><li>D < 0 → No real roots</li></ul><h3>Example</h3><p>Solve x² - 5x + 6 = 0<br>Factors: (x-2)(x-3) = 0<br><strong>x = 2 or x = 3</strong></p>`},
+  {id:3,sub:'his',tag:'tag-his',label:'📜 History',title:'French Revolution',cls:'Class 9',xpVal:5,premium:false,
+   preview:'The 1789 revolution that ended monarchy and shaped modern democracy.',
+   body:`<h3>French Revolution (1789–1799)</h3><p>One of the most transformative events in world history, it overthrew the absolute monarchy and established democratic ideals.</p><h3>Key Causes</h3><ul><li>Financial crisis — France was bankrupt after American Revolution</li><li>Social inequality — Three Estates system was oppressive</li><li>Enlightenment ideas — Liberty, Equality, Fraternity</li><li>Food shortage — Bread prices soared in 1788–89</li></ul><h3>Key Events Timeline</h3><ul><li><strong>May 1789</strong> — Estates General convened</li><li><strong>July 14, 1789</strong> — Storming of the Bastille 🏰</li><li><strong>Aug 1789</strong> — Declaration of Rights of Man</li><li><strong>1793</strong> — King Louis XVI executed</li><li><strong>1793–94</strong> — Reign of Terror under Robespierre</li><li><strong>1799</strong> — Napoleon Bonaparte takes power</li></ul>`},
+  {id:4,sub:'eng',tag:'tag-eng',label:'📝 English',title:'Parts of Speech',cls:'Class 8',xpVal:5,premium:false,
+   preview:'Master all 8 parts of speech with clear examples.',
+   body:`<h3>The 8 Parts of Speech</h3><h3>1. Noun</h3><p>Names a person, place, thing, or idea. <em>Examples: teacher, India, happiness, dog</em></p><h3>2. Pronoun</h3><p>Replaces a noun. <em>Examples: he, she, it, they, we</em></p><h3>3. Verb</h3><p>Expresses action or state. <em>Examples: run, think, is, become</em></p><h3>4. Adjective</h3><p>Describes a noun. <em>Examples: beautiful, tall, three, red</em></p><h3>5. Adverb</h3><p>Modifies verb/adjective/adverb. <em>Examples: quickly, very, well, always</em></p><h3>6. Preposition</h3><p>Shows relationships. <em>Examples: in, on, at, under, beside</em></p><h3>7. Conjunction</h3><p>Joins clauses. <em>Examples: and, but, or, because, although</em></p><h3>8. Interjection</h3><p>Expresses emotion. <em>Examples: Wow!, Oh!, Ouch!, Hooray!</em></p>`},
+  {id:5,sub:'phy',tag:'tag-phy',label:'⚛️ Physics',title:"Newton's Laws of Motion",cls:'Class 11',xpVal:5,premium:false,
+   preview:"The three fundamental laws governing all motion in the universe.",
+   body:`<h3>Newton's Three Laws of Motion</h3><h3>First Law — Inertia</h3><p>An object at rest stays at rest, and an object in motion continues at the same velocity, <strong>unless acted upon by an external force</strong>.</p><p><em>Example: A book on a table stays put. A rolling ball slows due to friction.</em></p><h3>Second Law — F = ma</h3><p>Force = Mass × Acceleration. The greater the force, the greater the acceleration. The greater the mass, the smaller the acceleration for the same force.</p><p><em>Example: Pushing a car vs pushing a bicycle with the same force.</em></p><h3>Third Law — Action-Reaction</h3><p>For every action, there is an equal and opposite reaction.</p><p><em>Examples: Rocket propulsion, recoil of a gun, swimming (pushing water back).</em></p>`},
+  {id:6,sub:'sci',tag:'tag-sci',label:'🔬 Science',title:'Cell Structure & Functions',cls:'Class 8',xpVal:5,premium:true,preview:'Cell organelles, their structure and specific functions in detail.'},
+  {id:7,sub:'che',tag:'tag-che',label:'⚗️ Chemistry',title:'Periodic Table Explained',cls:'Class 10',xpVal:5,premium:true,preview:'Groups, periods, trends and how to read the periodic table like a pro.'},
+  {id:8,sub:'mat',tag:'tag-mat',label:'📐 Maths',title:'Trigonometry Complete',cls:'Class 10',xpVal:5,premium:true,preview:'All trig ratios, identities, and real-world applications.'},
+  {id:9,sub:'phy',tag:'tag-phy',label:'⚛️ Physics',title:'Gravitation & Kepler Laws',cls:'Class 9',xpVal:5,premium:true,preview:"Universal gravitation, g, escape velocity, and Kepler's orbital laws."},
+  {id:10,sub:'his',tag:'tag-his',label:'📜 History',title:'Indian Independence Movement',cls:'Class 10',xpVal:5,premium:false,
+   preview:'From 1857 revolt to 1947 independence — the complete story.',
+   body:`<h3>India's Independence Movement</h3><h3>The Revolt of 1857</h3><p>The first major uprising against British rule, also called the Sepoy Mutiny. It failed but planted the seeds of nationalism.</p><h3>Formation of INC (1885)</h3><p>Indian National Congress was founded by A.O. Hume. It became the primary vehicle for independence.</p><h3>Gandhi's Movements</h3><ul><li><strong>Non-Cooperation Movement (1920–22)</strong> — Boycott of British goods & institutions</li><li><strong>Civil Disobedience / Salt March (1930)</strong> — Dandi March, breaking salt laws</li><li><strong>Quit India Movement (1942)</strong> — "Do or Die" call for immediate independence</li></ul><h3>Independence (August 15, 1947)</h3><p>India gained independence with <strong>Jawaharlal Nehru</strong> as first PM. However, partition into India and Pakistan caused massive violence and displacement.</p>`},
+];
+
+// ════════════ MCQ DATA ════════════
+const quizBank = {
+  sci:[
+    {q:"Which gas do plants release during photosynthesis?",opts:["CO₂","N₂","O₂","H₂"],ans:2,exp:"Plants absorb CO₂ and water, and release Oxygen as a byproduct of photosynthesis — this is why forests are called the 'lungs of Earth'.",xp:10},
+    {q:"What is the powerhouse of the cell?",opts:["Nucleus","Ribosome","Mitochondria","Vacuole"],ans:2,exp:"Mitochondria produce ATP through cellular respiration, providing energy for all cellular activities.",xp:10},
+    {q:"Which is the largest organ in the human body?",opts:["Liver","Lungs","Heart","Skin"],ans:3,exp:"The skin is the largest organ, covering the entire body and protecting internal organs.",xp:10},
+    {q:"DNA stands for:",opts:["Deoxyribonucleic Acid","Diribonucleic Acid","Deoxyribose Nucleic Array","Double Nucleic Acid"],ans:0,exp:"DNA (Deoxyribonucleic Acid) carries genetic information in all living organisms.",xp:10},
+  ],
+  mat:[
+    {q:"What is π (pi) approximately equal to?",opts:["3.14","2.71","1.41","1.73"],ans:0,exp:"Pi is approximately 3.14159... It's the ratio of a circle's circumference to its diameter.",xp:10},
+    {q:"If 2x + 6 = 14, what is x?",opts:["3","4","5","6"],ans:1,exp:"2x = 14 - 6 = 8 → x = 8 ÷ 2 = 4",xp:10},
+    {q:"Area of a circle with radius 7:",opts:["44","154","22","308"],ans:1,exp:"Area = πr² = (22/7) × 49 = 154 square units",xp:10},
+    {q:"Sum of interior angles of a triangle:",opts:["90°","180°","270°","360°"],ans:1,exp:"The interior angles of any triangle always sum to 180°.",xp:10},
+  ],
+  his:[
+    {q:"The French Revolution began in:",opts:["1776","1789","1815","1848"],ans:1,exp:"The French Revolution began on July 14, 1789 with the Storming of the Bastille.",xp:10},
+    {q:"India gained independence on:",opts:["Aug 15, 1945","Jan 26, 1947","Aug 15, 1947","Jan 26, 1950"],ans:2,exp:"India gained independence from British rule on August 15, 1947.",xp:10},
+    {q:"Who founded the Mughal Empire?",opts:["Akbar","Babur","Humayun","Aurangzeb"],ans:1,exp:"Babur founded the Mughal Empire in 1526 after defeating Ibrahim Lodi at Panipat.",xp:10},
+    {q:"The Non-Cooperation Movement was launched by:",opts:["Nehru","Subhash Chandra Bose","Mahatma Gandhi","B.R. Ambedkar"],ans:2,exp:"Mahatma Gandhi launched the Non-Cooperation Movement in 1920 against British rule.",xp:10},
+  ],
+  eng:[
+    {q:"'Happiness' is a type of:",opts:["Verb","Adjective","Adverb","Noun"],ans:3,exp:"'Happiness' is an abstract noun — it names a feeling or state of being.",xp:10},
+    {q:"Choose the grammatically correct sentence:",opts:["She don't know","She doesn't know","She not know","She not knows"],ans:1,exp:"With third-person singular (she/he/it), use 'doesn't' for negation in simple present tense.",xp:10},
+    {q:"Synonym of 'Courageous':",opts:["Fearful","Timid","Brave","Cowardly"],ans:2,exp:"'Brave' and 'Courageous' are synonyms — both mean showing no fear.",xp:10},
+    {q:"Opposite of 'Ancient':",opts:["Old","Historic","Classic","Modern"],ans:3,exp:"'Modern' means contemporary or present-day — the antonym of 'ancient'.",xp:10},
+  ],
+  phy:[
+    {q:"Newton's First Law is also called the Law of:",opts:["Gravitation","Inertia","Action-Reaction","Momentum"],ans:1,exp:"Newton's First Law — objects stay at rest or in motion unless acted upon by force — is the Law of Inertia.",xp:10},
+    {q:"F = ma is Newton's __ Law:",opts:["First","Second","Third","Fourth"],ans:1,exp:"Newton's Second Law: Force = Mass × Acceleration. More force → more acceleration.",xp:10},
+    {q:"Unit of Force in SI system:",opts:["Joule","Watt","Newton","Pascal"],ans:2,exp:"Force is measured in Newtons (N) in the SI system. 1N = 1 kg·m/s²",xp:10},
+    {q:"Speed of light in vacuum (approx):",opts:["3×10⁶ m/s","3×10⁸ m/s","3×10¹⁰ m/s","3×10⁴ m/s"],ans:1,exp:"Speed of light ≈ 3×10⁸ m/s (300,000 km/s). Nothing in the universe travels faster.",xp:10},
+  ],
+};
+
+// Badges
+const badgeDefs = [
+  {id:'first_login',name:'First Login',emoji:'🚀',xpReq:0,desc:'Welcome!'},
+  {id:'xp_100',name:'XP 100',emoji:'⚡',xpReq:100,desc:'Reach 100 XP'},
+  {id:'xp_500',name:'XP 500',emoji:'🔥',xpReq:500,desc:'Reach 500 XP'},
+  {id:'xp_1000',name:'Scholar',emoji:'🎓',xpReq:1000,desc:'Reach 1000 XP'},
+  {id:'quiz_10',name:'Quiz Pro',emoji:'✅',xpReq:0,desc:'Answer 10 MCQs'},
+  {id:'study_30',name:'Focus Mode',emoji:'⏱️',xpReq:0,desc:'Study 30 minutes'},
+];
+
+// Fake leaderboard
+const fakeLeaders = [
+  {name:'Rohan M.',xp:2840,av:'R'},
+  {name:'Priya S.',xp:2410,av:'P'},
+  {name:'Aarav K.',xp:1990,av:'A'},
+  {name:'Sneha D.',xp:1650,av:'S'},
+  {name:'Vikram P.',xp:1200,av:'V'},
+];
+
+// ════════════ AUTH ════════════
+function switchTab(t){
+  document.getElementById('loginForm').style.display=t==='login'?'block':'none';
+  document.getElementById('signupForm').style.display=t==='signup'?'block':'none';
+  document.querySelectorAll('.auth-tab').forEach((el,i)=>el.classList.toggle('active',(t==='login'&&i===0)||(t==='signup'&&i===1)));
+}
+function doLogin(){
+  const em=document.getElementById('loginEmail').value.trim();
+  const pw=document.getElementById('loginPass').value;
+  if(!em||!pw){alert('Please fill all fields.');return;}
+  const stored=JSON.parse(localStorage.getItem('bb_user')||'null');
+  if(stored&&stored.email===em&&stored.password===pw){user=stored;xp=stored.xp||0;level=stored.level||1;studyMinutes=stored.studyMinutes||0;totalAnswered=stored.totalAnswered||0;enterApp();}
+  else alert('Wrong email or password. Please sign up first.');
+}
+function doSignup(){
+  const nm=document.getElementById('signupName').value.trim();
+  const em=document.getElementById('signupEmail').value.trim();
+  const cl=document.getElementById('signupClass').value;
+  const pw=document.getElementById('signupPass').value;
+  if(!nm||!em||!cl||!pw){alert('Please fill all fields.');return;}
+  if(pw.length<6){alert('Password must be at least 6 characters.');return;}
+  user={name:nm,email:em,cls:cl,password:pw,xp:0,level:1,studyMinutes:0,totalAnswered:0,earnedBadges:['first_login']};
+  saveUser();enterApp();
+}
+function saveUser(){if(user){user.xp=xp;user.level=level;user.studyMinutes=studyMinutes;user.totalAnswered=totalAnswered;localStorage.setItem('bb_user',JSON.stringify(user));}}
+function doLogout(){saveUser();user=null;xp=0;level=1;document.getElementById('appPage').classList.remove('active');document.getElementById('authPage').classList.add('active');}
+
+function enterApp(){
+  document.getElementById('authPage').classList.remove('active');
+  document.getElementById('appPage').classList.add('active');
+  document.getElementById('userNm').textContent=user.name;
+  document.getElementById('userPl').textContent=user.cls||'Free Plan';
+  document.getElementById('userAv').textContent=user.name[0].toUpperCase();
+  document.getElementById('dashName').textContent=user.name.split(' ')[0];
+  if(groqKey) document.getElementById('doubtApiNotice').style.display='none';
+  renderXP();renderLeaderboard();renderActivity();renderNotes('all');
+  loadQuiz('sci',null);renderBadges();updateDashStats();
+  addActivity('🚀','Logged in to BrainBoost',0);
+}
+
+// ════════════ XP SYSTEM ════════════
+function addXP(amount,label){
+  xp+=amount;
+  renderXP();
+  showXPNotif(amount,label);
+  checkLevelUp();
+  saveUser();
+  addActivity('⚡',label||`Earned ${amount} XP`,amount);
+}
+
+function renderXP(){
+  const cur=levelThresholds[Math.min(level,10)]||6500;
+  const next=levelThresholds[Math.min(level+1,10)]||6500;
+  const pct=level>=10?100:Math.min(100,((xp-cur)/(next-cur))*100);
+  document.getElementById('sbXP').textContent=xp;
+  document.getElementById('sbXPNext').textContent=next;
+  document.getElementById('sbLevel').textContent=`LEVEL ${level}`;
+  document.getElementById('sbXPFill').style.width=pct+'%';
+  document.getElementById('sbXPMsg').textContent=level>=10?'MAX LEVEL 🏆':`${Math.max(0,next-xp)} XP to Level ${level+1}`;
+  document.getElementById('mobXP').textContent=xp;
+  document.getElementById('dXP').textContent=xp;
+  document.getElementById('dLevel').textContent=level;
+}
+
+function checkLevelUp(){
+  const newLevel=levelThresholds.findIndex((t,i)=>xp<t)-1;
+  const calc=newLevel<1?1:Math.min(newLevel,10);
+  if(calc>level){level=calc;showXPNotif(0,`Level Up! You're now Level ${level} — ${levelNames[level]}! 🎉`);}
+}
+
+function showXPNotif(amt,msg){
+  const el=document.getElementById('xpNotif');
+  document.getElementById('xpNotifVal').textContent=amt;
+  el.textContent= amt>0?`⚡ +${amt} XP — ${msg||'Keep going!'}`:msg;
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),3000);
+}
+
+// ════════════ ACTIVITY LOG ════════════
+function addActivity(icon,text,xpAmt){
+  const now=new Date();
+  const t=now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0');
+  actLog.unshift({icon,text,xpAmt,t});
+  if(actLog.length>8)actLog.pop();
+  renderActivity();
+}
+function renderActivity(){
+  const el=document.getElementById('actList');
+  if(!actLog.length){el.innerHTML='<div style="color:var(--text3);font-size:13px;padding:12px;">No activity yet. Start studying! 🚀</div>';return;}
+  el.innerHTML=actLog.map(a=>`<div class="act-item"><div class="act-icon">${a.icon}</div><div class="act-text">${a.text}</div>${a.xpAmt?`<div class="act-xp">+${a.xpAmt} XP</div>`:''}<div class="act-time">${a.t}</div></div>`).join('');
+}
+
+// ════════════ LEADERBOARD ════════════
+function renderLeaderboard(){
+  const userEntry={name:user?.name||'You',xp,av:(user?.name||'Y')[0].toUpperCase(),isMe:true};
+  const all=[userEntry,...fakeLeaders].sort((a,b)=>b.xp-a.xp).slice(0,6);
+  const rankClasses=['r1','r2','r3','rn','rn','rn'];
+  document.getElementById('leaderboard').innerHTML=all.map((p,i)=>`
+    <div class="lb-item" style="${p.isMe?'border-color:rgba(255,107,43,0.3);background:rgba(255,107,43,0.04);':''}">
+      <div class="lb-rank ${rankClasses[i]}">${i+1}</div>
+      <div class="lb-av" style="${p.isMe?'box-shadow:0 0 12px rgba(255,107,43,0.4)':''}">${p.av}</div>
+      <div class="lb-name">${p.name}${p.isMe?' <span style="font-size:10px;color:var(--orange);font-weight:700">(You)</span>':''}</div>
+      <div class="lb-xp">⚡ ${p.xp}</div>
+    </div>`).join('');
+}
+
+function updateDashStats(){
+  document.getElementById('dAnswered').textContent=totalAnswered;
+  document.getElementById('dStudyTime').textContent=studyMinutes>0?studyMinutes+'m':'0m';
+}
+
+// ════════════ BADGES ════════════
+function renderBadges(){
+  const earned=user?.earnedBadges||['first_login'];
+  document.getElementById('badgesGrid').innerHTML=badgeDefs.map(b=>{
+    const has=earned.includes(b.id)||checkBadgeEarned(b);
+    return`<div class="badge-item ${has?'earned':''}">
+      <div class="${has?'badge-emoji':'badge-locked'}">${b.emoji}</div>
+      <div class="badge-name">${b.name}</div>
+    </div>`;
+  }).join('');
+}
+function checkBadgeEarned(b){
+  if(b.id==='xp_100') return xp>=100;
+  if(b.id==='xp_500') return xp>=500;
+  if(b.id==='xp_1000') return xp>=1000;
+  if(b.id==='quiz_10') return totalAnswered>=10;
+  if(b.id==='study_30') return studyMinutes>=30;
+  return false;
+}
+
+// ════════════ NOTES ════════════
+function renderNotes(filter){
+  const grid=document.getElementById('notesGrid');
+  const list=filter==='all'?notes:notes.filter(n=>n.sub===filter);
+  grid.innerHTML=list.map(n=>`
+    <div class="note-card" onclick="openNote(${n.id})">
+      <div class="note-subject-tag ${n.tag}">${n.label}</div>
+      <div class="note-title">${n.title}</div>
+      <div class="note-preview">${n.preview}</div>
+      <div class="note-foot">
+        <div class="note-class">${n.cls}</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          ${n.premium?'<div class="lock-chip">🔒 PRO</div>':`<div class="note-xp">+${n.xpVal} XP</div>`}
+        </div>
+      </div>
+    </div>`).join('');
+}
+function filterNotes(f,btn){
+  document.querySelectorAll('.filter-row .filt-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');renderNotes(f);
+}
+function openNote(id){
+  const n=notes.find(x=>x.id===id);
+  document.getElementById('mTitle').textContent=n.title;
+  if(n.premium){
+    document.getElementById('mBody').innerHTML=`
+      <div class="note-body blur-preview"><p>This is premium content. It covers ${n.preview} with detailed explanations, diagrams, solved examples, and practice questions...</p><p>Premium notes unlock advanced content that goes beyond the textbook.</p></div>
+      <div class="premium-block">
+        <div style="font-size:36px;margin-bottom:8px">🔒</div>
+        <h3>PRO Content</h3>
+        <p>This note is available for BrainBoost PRO members.</p>
+        <button class="upgrade-btn" onclick="closeModal();showSec('upgrade',null)">Upgrade to PRO →</button>
+      </div>`;
+  } else {
+    document.getElementById('mBody').innerHTML=n.body||'<p>Content loading...</p>';
+    addXP(n.xpVal,'Read a note: '+n.title);
+    renderBadges();
+  }
+  document.getElementById('noteModal').classList.add('open');
+}
+function closeModal(){document.getElementById('noteModal').classList.remove('open');}
+
+// ════════════ MCQ QUIZ ════════════
+let cQuiz=null,cQ=0,cCorrect=0,cAnswered=false;
+
+function loadQuiz(sub,btn){
+  if(btn){document.querySelectorAll('#practice .filt-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+  cQuiz=quizBank[sub];cQ=0;cCorrect=0;cAnswered=false;renderQ();
+}
+function renderQ(){
+  const c=document.getElementById('quizContainer');
+  if(cQ>=cQuiz.length){
+    const pct=Math.round((cCorrect/cQuiz.length)*100);
+    const bonusXP=cCorrect*10+25;
+    totalAnswered+=cQuiz.length;
+    updateDashStats();renderLeaderboard();renderBadges();
+    c.innerHTML=`<div class="score-card">
+      <div style="color:var(--text2);font-size:14px;margin-bottom:8px">Quiz Complete! 🎉</div>
+      <div class="score-ring">${pct}%</div>
+      <div class="score-title">${pct>=80?'Outstanding! 🔥':pct>=50?'Good Job! 💪':'Keep Practicing!'}</div>
+      <div class="score-sub">${cCorrect} out of ${cQuiz.length} correct</div>
+      <div class="score-xp-earned">⚡ +${bonusXP} XP Earned!</div>
+      <div class="quiz-btns" style="justify-content:center;">
+        <button class="qbtn qbtn-next" onclick="cQ=0;cCorrect=0;cAnswered=false;renderQ()">Try Again ↺</button>
+      </div>
+    </div>`;
+    addXP(bonusXP,`Completed MCQ quiz — ${pct}% score`);
+    return;
+  }
+  const q=cQuiz[cQ];const labels=['A','B','C','D'];
+  c.innerHTML=`<div class="quiz-box">
+    <div class="quiz-info"><span class="q-chip">Q ${cQ+1} of ${cQuiz.length}</span></div>
+    <div class="prog-bar"><div class="prog-fill" style="width:${(cQ/cQuiz.length)*100}%"></div></div>
+    <div class="q-text">${q.q}</div>
+    <div class="opts">${q.opts.map((o,i)=>`<button class="opt-btn" id="opt${i}" onclick="selectOpt(${i})"><div class="opt-lbl">${labels[i]}</div>${o}</button>`).join('')}</div>
+    <div class="xp-toast" id="xpToast">⚡ +10 XP</div>
+    <div class="explain-box" id="expBox">💡 <strong>Explanation:</strong> ${q.exp}</div>
+    <div class="quiz-btns"><button class="qbtn qbtn-next" id="nxtBtn" onclick="nextQ()" style="display:none">Next Question →</button></div>
+  </div>`;
+  cAnswered=false;
+}
+function selectOpt(idx){
+  if(cAnswered)return;cAnswered=true;
+  const q=cQuiz[cQ];
+  document.querySelectorAll('.opt-btn').forEach((b,i)=>{if(i===q.ans)b.classList.add('correct');else if(i===idx)b.classList.add('wrong');b.disabled=true;});
+  document.getElementById('expBox').classList.add('show');
+  document.getElementById('nxtBtn').style.display='block';
+  if(idx===q.ans){cCorrect++;document.getElementById('xpToast').classList.add('show');}
+}
+function nextQ(){cQ++;renderQ();}
+
+// ════════════ STUDY TIMER ════════════
+function setMode(work,brk,label,btn){
+  document.querySelectorAll('.mode-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  timerMode=label;timerSecs=work*60;timerTotal=work*60;
+  document.getElementById('timerDisplay').textContent=fmt(work*60);
+  document.getElementById('timerLabel').textContent='READY';
+  document.getElementById('xpEarnPreview').textContent=work*2+25;
+  document.getElementById('timerCircle').style.setProperty('--prog','0%');
+  if(timerRunning){clearInterval(timerInterval);timerRunning=false;document.getElementById('startBtn').textContent='▶ Start Session';}
+}
+function fmt(s){return`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;}
+function toggleTimer(){
+  if(timerRunning){clearInterval(timerInterval);timerRunning=false;document.getElementById('startBtn').textContent='▶ Resume Session';document.getElementById('timerLabel').textContent='PAUSED';}
+  else{timerRunning=true;document.getElementById('startBtn').textContent='⏸ Pause';document.getElementById('timerLabel').textContent='STUDYING';
+    timerInterval=setInterval(()=>{
+      timerSecs--;
+      const pct=((timerTotal-timerSecs)/timerTotal)*100;
+      document.getElementById('timerCircle').style.background=`conic-gradient(var(--orange) ${pct}%, var(--border) 0%)`;
+      document.getElementById('timerDisplay').textContent=fmt(timerSecs);
+      if(timerSecs%60===0&&timerSecs<timerTotal){studyMinutes++;addXP(2,'Study Timer — 1 minute');updateDashStats();renderBadges();}
+      if(timerSecs<=0){clearInterval(timerInterval);timerRunning=false;document.getElementById('timerLabel').textContent='DONE! 🎉';document.getElementById('startBtn').textContent='▶ Start Session';addXP(timerTotal/60*2+25,`Completed ${timerMode} session!`);renderBadges();}
+    },1000);}
+}
+function resetTimer(){
+  clearInterval(timerInterval);timerRunning=false;
+  timerSecs=timerTotal;
+  document.getElementById('timerDisplay').textContent=fmt(timerSecs);
+  document.getElementById('timerLabel').textContent='READY';
+  document.getElementById('startBtn').textContent='▶ Start Session';
+  document.getElementById('timerCircle').style.background=`conic-gradient(var(--orange) 0%, var(--border) 0%)`;
+}
+
+// ════════════ AI CHAT ════════════
+function saveKey(){
+  const k=document.getElementById('groqKey').value.trim();
+  if(!k){alert('Please paste your API key.');return;}
+  groqKey=k;localStorage.setItem('bb_groq',k);
+  document.getElementById('doubtApiNotice').style.display='none';
+  addMsg('doubt','ai','✅ API key saved! Ask me any doubt now and I will give you a real AI-powered answer!');
+}
+function handleKey(e,t){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg(t);}}
+function sendSug(t,txt){const id=t==='doubt'?'doubtIn':'chatIn';document.getElementById(id).value=txt;sendMsg(t);}
+
+async function sendMsg(type){
+  const id=type==='doubt'?'doubtIn':'chatIn';
+  const inp=document.getElementById(id);
+  const txt=inp.value.trim();if(!txt)return;
+  inp.value='';addMsg(type,'user',txt);
+  chatHist[type].push({role:'user',content:txt});
+  const tid=showTyping(type);
+  try{
+    const reply=groqKey?await callGroq(type):await callClaude(type);
+    removeTyping(type,tid);addMsg(type,'ai',reply);
+    chatHist[type].push({role:'assistant',content:reply});
+    addXP(5,'Asked AI a doubt');renderBadges();
+  }catch(e){removeTyping(type,tid);addMsg(type,'ai','⚠️ Couldn\'t connect to AI. Please add your Groq API key or check your connection.');}
+}
+
+async function callClaude(type){
+  const sys=type==='doubt'
+    ?'You are BrainBoost AI, an expert tutor for Indian students (Class 6 to competitive exams like JEE, NEET, UPSC). Detect the user\'s language automatically and reply in the SAME language (Hindi or English). Give clear, structured answers with examples. Be encouraging and supportive.'
+    :'You are Boost, a friendly AI study buddy for students. Help with study plans, exam strategies, motivation, and learning tips. Auto-detect language and reply accordingly. Be warm, practical, and energetic.';
+  const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,system:sys,messages:chatHist[type]})});
+  const d=await res.json();return d.content?.[0]?.text||"I'm having trouble responding right now.";
+}
+
+async function callGroq(type){
+  const sys=type==='doubt'
+    ?'You are BrainBoost AI, expert tutor for Indian students. Auto-detect language and reply in same language. Be clear and structured.'
+    :'You are Boost, a friendly study buddy. Help with plans, tips, motivation. Be warm and practical.';
+  const res=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":`Bearer ${groqKey}`},body:JSON.stringify({model:"llama3-8b-8192",messages:[{role:"system",content:sys},...chatHist[type]],max_tokens:800})});
+  const d=await res.json();return d.choices?.[0]?.message?.content||"Unable to get response.";
+}
+
+function addMsg(type,role,text){
+  const c=document.getElementById(type==='doubt'?'doubtMsgs':'chatMsgs');
+  const now=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  const d=document.createElement('div');d.className=`msg ${role}`;
+  d.innerHTML=`<div class="msg-bub">${text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</div><div class="msg-t">${now}</div>`;
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+function showTyping(type){
+  const c=document.getElementById(type==='doubt'?'doubtMsgs':'chatMsgs');
+  const id='ty_'+Date.now();const d=document.createElement('div');d.className='msg ai';d.id=id;
+  d.innerHTML='<div class="msg-bub"><div class="typing-bub"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>';
+  c.appendChild(d);c.scrollTop=c.scrollHeight;return id;
+}
+function removeTyping(type,id){const el=document.getElementById(id);if(el)el.remove();}
+
+// ════════════ NAVIGATION ════════════
+function showSec(id,el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  if(el)el.classList.add('active');
+  if(window.innerWidth<=768)toggleSidebar();
+  if(id==='dashboard'){renderLeaderboard();updateDashStats();}
+  if(id==='timer')renderBadges();
+}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sbOverlay').classList.toggle('open');}
+
+// ════════════ AUTO LOGIN ════════════
+window.onload=()=>{
+  const s=JSON.parse(localStorage.getItem('bb_user')||'null');
+  if(s){user=s;xp=s.xp||0;level=s.level||1;studyMinutes=s.studyMinutes||0;totalAnswered=s.totalAnswered||0;enterApp();}
+};
+window.onbeforeunload=()=>{saveUser();};
+</script>
+</body>
+</html>
